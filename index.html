@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select a Version</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: url('https://blackscreen.space/images/pro/black-screen_39.png') center/cover no-repeat;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-shadow: 2px 2px 4px #000;
+    }
+
+    .container {
+        background: url('https://blackscreen.space/images/pro/black-screen_39.png') repeat;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        animation: fadeIn 1.5s ease-in-out;
+        border: 2px solid #000000;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    /* Custom dropdown container */
+    .custom-select {
+        position: relative;
+        width: 240px;
+        user-select: none;
+    }
+
+    .select-selected {
+        background-color: #000;
+        padding: 15px 25px;
+        border: 2px solid white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: white;
+        text-shadow: 2px 2px 0 #000, -2px -2px 0 #000,
+                     2px -2px 0 #000, -2px 2px 0 #000;
+    }
+
+    .select-selected:hover {
+        background-color: #222;
+        transform: scale(1.03);
+    }
+
+    /* Dropdown items container */
+    .select-items {
+        position: absolute;
+        background-color: #111;
+        border: 2px solid white;
+        border-radius: 8px;
+        width: 100%;
+        margin-top: 5px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        display: none;
+        z-index: 99;
+    }
+
+    .select-items div {
+        padding: 12px 20px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: white;
+        text-shadow: 2px 2px 0 #000, -2px -2px 0 #000,
+                     2px -2px 0 #000, -2px 2px 0 #000;
+    }
+
+    .select-items div:hover {
+        background-color: #333;
+    }
+
+    /* Show dropdown */
+    .select-items.show {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Select a version:</h2>
+    <div class="custom-select">
+        <div class="select-selected">Select version...</div>
+        <div class="select-items">
+            <div data-value="https://fonponpotatothefun.github.io/GetMCJava1.12/">Minecraft 1.12.2</div>
+            <div data-value="https://fonponpotatothefun.github.io/GetMCJava1.8.8/">Minecraft 1.8.8</div>
+            <div data-value="https://eaglercraft.com/mc/1.5.2/">Minecraft 1.5.2</div>
+            <div data-value="https://eaglercraft.com/mc/b1.7.3/">Minecraft Beta 1.7.3</div>
+            <div data-value="https://eaglercraft.com/mc/b1.3/">Minecraft Beta 1.3</div>
+            <div data-value="https://eaglercraft.com/mc/a1.2.6/">Minecraft Alpha 1.2.6</div>
+            <div data-value="https://eaglercraft.com/mc/indev/">Minecraft Indev</div>
+            <div data-value="https://dagurspelar.github.io/webmctest/">GetMC Launcher!</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const selected = document.querySelector(".select-selected");
+    const items = document.querySelector(".select-items");
+
+    selected.addEventListener("click", () => {
+        items.classList.toggle("show");
+    });
+
+    document.querySelectorAll(".select-items div").forEach(option => {
+        option.addEventListener("click", () => {
+            selected.textContent = option.textContent;
+            items.classList.remove("show");
+            if (option.dataset.value && option.dataset.value !== "#") {
+                window.location.href = option.dataset.value;
+            }
+        });
+    });
+
+    // Close dropdown when clicking outside
+    window.addEventListener("click", e => {
+        if (!e.target.closest(".custom-select")) {
+            items.classList.remove("show");
+        }
+    });
+</script>
+
+</body>
+</html>
